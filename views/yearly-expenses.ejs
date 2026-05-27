@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Yearly Expenses | Expense Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+
+<body id="body">
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <i class="bi bi-wallet2"></i>
+        <h4>Expense Tracker</h4>
+    </div>
+    <ul class="sidebar-menu">
+        <li>
+            <a href="/dashboard">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+          <li>
+            <a href="/add">
+                <i class="bi bi-plus-circle"></i>
+                <span>Add Expense</span>
+            </a>
+        </li>
+        <li>
+            <a href="/monthly-expenses">
+                <i class="bi bi-calendar-month"></i>
+                <span>Monthly Expenses</span>
+            </a>
+        </li>
+        <li>
+            <a href="/yearly-expenses" class="active">
+                <i class="bi bi-calendar2"></i>
+                <span>Yearly Expenses</span>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="main-content">
+
+<!-- Mobile Sidebar Toggle -->
+<button class="sidebar-toggle" onclick="toggleSidebar()">
+    <i class="bi bi-list"></i>
+</button>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white px-4 border-bottom">
+    <span class="navbar-brand fw-bold">
+        <i class="bi bi-calendar2 text-primary"></i> Yearly Expenses
+    </span>
+
+    <div class="ms-auto d-flex align-items-center gap-3">
+        <button type="button" class="btn btn-sm btn-outline-secondary theme-toggle-btn" onclick="toggleTheme()">
+            <i id="themeIcon" class="bi bi-moon-stars"></i>
+            <span id="themeLabel">Dark Mode</span>
+        </button>
+        <a href="/logout" class="btn btn-sm btn-outline-danger">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
+</nav>
+
+<div class="container-lg mt-4">
+
+<!-- ================= SUMMARY CARDS ================= -->
+<div class="row g-4 mb-4">
+
+<div class="col-md-3">
+<div class="card gradient-card shadow text-white p-3 text-center">
+<i class="bi bi-calendar3 fs-3"></i>
+<h5 class="mt-2"><%= yearLabels.length %></h5>
+<small>Total Years</small>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card gradient-card-2 shadow text-white p-3 text-center">
+<i class="bi bi-currency-rupee fs-3"></i>
+<h5 class="mt-2">₹ <%= totalYearExpense %></h5>
+<small>Projected Yearly</small>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card gradient-card-3 shadow text-white p-3 text-center">
+<i class="bi bi-graph-up-arrow fs-3"></i>
+<h5 class="mt-2">₹ <%= yearValues.length > 0 ? Math.max(...yearValues) : 0 %></h5>
+<small>Highest Year</small>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card gradient-card-4 shadow text-white p-3 text-center">
+<i class="bi bi-graph-down-arrow fs-3"></i>
+<h5 class="mt-2">₹ <%= yearValues.length > 0 ? Math.min(...yearValues) : 0 %></h5>
+<small>Lowest Year</small>
+</div>
+</div>
+
+</div>
+
+<!-- ================= YEARLY CHART ================= -->
+<div class="card shadow p-4 mb-4">
+<h5 class="mb-3"><i class="bi bi-bar-chart-line"></i> Yearly Expense Overview</h5>
+<canvas id="yearlyChart" style="max-height: 400px;"></canvas>
+</div>
+
+<!-- ================= YEARLY BREAKDOWN ================= -->
+<div class="row g-4">
+
+<!-- Year-wise Table -->
+<div class="col-lg-6">
+<div class="card shadow">
+<div class="card-body">
+<h5 class="mb-3"><i class="bi bi-table"></i> Year-wise Breakdown</h5>
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+<thead class="table-light">
+<tr>
+<th>Year</th>
+<th>Amount (₹)</th>
+<th>Growth</th>
+</tr>
+</thead>
+<tbody>
+<% 
+yearLabels.forEach((year, index) => { 
+    const amount = yearValues[index];
+    let growth = 0;
+    let growthClass = 'text-muted';
+    if (index > 0) {
+        growth = ((amount - yearValues[index - 1]) / yearValues[index - 1] * 100).toFixed(1);
+        growthClass = growth >= 0 ? 'text-danger' : 'text-success';
+    }
+%>
+<tr>
+<td><i class="bi bi-calendar"></i> <strong><%= year %></strong></td>
+<td><strong>₹ <%= Math.round(amount).toLocaleString() %></strong></td>
+<td class="<%= growthClass %>">
+    <% if (index > 0) { %>
+        <i class="bi <%= growth >= 0 ? 'bi-arrow-up' : 'bi-arrow-down' %>"></i>
+        <%= Math.abs(growth) %>%
+    <% } else { %>
+        -
+    <% } %>
+</td>
+</tr>
+<% }) %>
+<% if (yearLabels.length === 0) { %>
+<tr><td colspan="3" class="text-center">No data available</td></tr>
+<% } %>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Category Distribution -->
+<div class="col-lg-6">
+<div class="card shadow">
+<div class="card-body">
+<h5 class="mb-3"><i class="bi bi-pie-chart"></i> Category Distribution</h5>
+<canvas id="categoryChart" style="max-height: 350px;"></canvas>
+</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div> <!-- End of main-content -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/theme.js"></script>
+
+<script>
+
+initTheme();
+
+function isDarkMode() {
+    return document.body.classList.contains('dark-mode');
+}
+
+function chartTheme() {
+    if (isDarkMode()) {
+        return {
+            text: '#cccccc',
+            grid: 'rgba(255, 255, 255, 0.08)',
+            tooltipBg: '#252526',
+            tooltipBorder: '#3c3c3c',
+            doughnutBorder: '#252526'
+        };
+    }
+
+    return {
+        text: '#323130',
+        grid: 'rgba(50, 49, 48, 0.12)',
+        tooltipBg: '#ffffff',
+        tooltipBorder: '#d2d0ce',
+        doughnutBorder: '#ffffff'
+    };
+}
+
+/* Sidebar Toggle for Mobile */
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('show');
+}
+
+const yearlyTheme = chartTheme();
+
+/* Yearly Bar Graph */
+const yearlyChart = new Chart(document.getElementById('yearlyChart'), {
+type: 'bar',
+data: {
+labels: <%- JSON.stringify(yearLabels || []) %>,
+datasets: [{
+label: 'Yearly Total (₹)',
+data: <%- JSON.stringify(yearValues || []) %>,
+backgroundColor: [
+    'rgba(0, 120, 212, 0.8)',
+    'rgba(0, 130, 114, 0.8)',
+    'rgba(92, 45, 145, 0.8)',
+    'rgba(16, 124, 16, 0.8)',
+    'rgba(0, 72, 124, 0.8)'
+],
+borderColor: [
+    '#0078d4',
+    '#008272',
+    '#5c2d91',
+    '#107c10',
+    '#00487c'
+],
+borderWidth: 2,
+borderRadius: 8,
+barThickness: 60
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: true,
+scales: { 
+    y: { 
+        beginAtZero: true,
+        grid: {
+            color: yearlyTheme.grid
+        },
+        ticks: {
+            color: yearlyTheme.text,
+            callback: function(value) {
+                return '₹' + value.toLocaleString();
+            }
+        }
+    },
+    x: {
+        grid: {
+            color: yearlyTheme.grid
+        },
+        ticks: {
+            color: yearlyTheme.text
+        }
+    }
+},
+plugins: {
+    legend: {
+        display: true,
+        position: 'top',
+        labels: {
+            color: yearlyTheme.text
+        }
+    },
+    tooltip: {
+        backgroundColor: yearlyTheme.tooltipBg,
+        borderColor: yearlyTheme.tooltipBorder,
+        borderWidth: 1,
+        titleColor: yearlyTheme.text,
+        bodyColor: yearlyTheme.text,
+        callbacks: {
+            label: function(context) {
+                return '₹' + context.parsed.y.toLocaleString();
+            }
+        }
+    }
+}
+}
+});
+
+/* Category Pie */
+const categoryChart = new Chart(document.getElementById('categoryChart'), {
+type: 'doughnut',
+data: {
+labels: <%- JSON.stringify(categoryLabels) %>,
+datasets: [{
+data: <%- JSON.stringify(categoryValues) %>,
+backgroundColor: [
+    'rgba(0, 120, 212, 0.85)',   // Blue
+    'rgba(16, 124, 16, 0.85)',   // Green
+    'rgba(202, 80, 16, 0.85)',   // Orange
+    'rgba(135, 100, 184, 0.85)', // Purple
+    'rgba(1, 133, 116, 0.85)',   // Teal
+    'rgba(194, 57, 179, 0.85)',  // Magenta
+    'rgba(180, 0, 158, 0.85)',   // Pink
+    'rgba(0, 78, 140, 0.85)',    // Dark Blue
+    'rgba(72, 130, 5, 0.85)',    // Olive
+    'rgba(138, 136, 134, 0.85)'  // Grey
+],
+borderColor: yearlyTheme.doughnutBorder,
+borderWidth: 2
+}]
+},
+options: { 
+    responsive: true,
+    maintainAspectRatio: true,
+    animation: {
+        animateRotate: true,
+        animateScale: true,
+        duration: 1400,
+        easing: 'easeOutQuart'
+    },
+    plugins: {
+        legend: {
+            position: 'bottom',
+            labels: {
+                color: yearlyTheme.text
+            }
+        },
+        tooltip: {
+            backgroundColor: yearlyTheme.tooltipBg,
+            borderColor: yearlyTheme.tooltipBorder,
+            borderWidth: 1,
+            titleColor: yearlyTheme.text,
+            bodyColor: yearlyTheme.text,
+            callbacks: {
+                label: function(context) {
+                    const label = context.label || '';
+                    const value = context.parsed || 0;
+                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                    const percentage = ((value / total) * 100).toFixed(1);
+                    return label + ': ₹' + value.toLocaleString() + ' (' + percentage + '%)';
+                }
+            }
+        }
+    }
+}
+});
+
+document.addEventListener('themeChanged', function () {
+    const nextTheme = chartTheme();
+
+    yearlyChart.options.scales.y.grid.color = nextTheme.grid;
+    yearlyChart.options.scales.y.ticks.color = nextTheme.text;
+    yearlyChart.options.scales.x.grid.color = nextTheme.grid;
+    yearlyChart.options.scales.x.ticks.color = nextTheme.text;
+    yearlyChart.options.plugins.legend.labels.color = nextTheme.text;
+    yearlyChart.options.plugins.tooltip.backgroundColor = nextTheme.tooltipBg;
+    yearlyChart.options.plugins.tooltip.borderColor = nextTheme.tooltipBorder;
+    yearlyChart.options.plugins.tooltip.titleColor = nextTheme.text;
+    yearlyChart.options.plugins.tooltip.bodyColor = nextTheme.text;
+
+    categoryChart.options.plugins.legend.labels.color = nextTheme.text;
+    categoryChart.options.plugins.tooltip.backgroundColor = nextTheme.tooltipBg;
+    categoryChart.options.plugins.tooltip.borderColor = nextTheme.tooltipBorder;
+    categoryChart.options.plugins.tooltip.titleColor = nextTheme.text;
+    categoryChart.options.plugins.tooltip.bodyColor = nextTheme.text;
+    categoryChart.data.datasets[0].borderColor = nextTheme.doughnutBorder;
+
+    yearlyChart.update();
+    categoryChart.update();
+});
+
+</script>
+
+</body>
+</html>

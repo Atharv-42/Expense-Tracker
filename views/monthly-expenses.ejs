@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Monthly Expenses | Expense Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+
+<body id="body">
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <i class="bi bi-wallet2"></i>
+        <h4>Expense Tracker</h4>
+    </div>
+    <ul class="sidebar-menu">
+        <li>
+            <a href="/dashboard">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+          <li>
+            <a href="/add">
+                <i class="bi bi-plus-circle"></i>
+                <span>Add Expense</span>
+            </a>
+        </li>
+        <li>
+            <a href="/monthly-expenses" class="active">
+                <i class="bi bi-calendar-month"></i>
+                <span>Monthly Expenses</span>
+            </a>
+        </li>
+        <li>
+            <a href="/yearly-expenses">
+                <i class="bi bi-calendar2"></i>
+                <span>Yearly Expenses</span>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="main-content">
+
+<!-- Mobile Sidebar Toggle -->
+<button class="sidebar-toggle" onclick="toggleSidebar()">
+    <i class="bi bi-list"></i>
+</button>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white px-4 border-bottom">
+    <span class="navbar-brand fw-bold">
+        <i class="bi bi-calendar-month text-primary"></i> Monthly Expenses
+    </span>
+
+    <div class="ms-auto d-flex align-items-center gap-3">
+        <button type="button" class="btn btn-sm btn-outline-secondary theme-toggle-btn" onclick="toggleTheme()">
+            <i id="themeIcon" class="bi bi-moon-stars"></i>
+            <span id="themeLabel">Dark Mode</span>
+        </button>
+        <a href="/logout" class="btn btn-sm btn-outline-danger">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
+</nav>
+
+<div class="container-lg mt-4">
+
+<!-- ================= SUMMARY CARDS ================= -->
+<div class="row g-4 mb-4">
+
+<div class="col-md-4">
+<div class="card gradient-card shadow text-white p-3 text-center">
+<i class="bi bi-calendar-check fs-3"></i>
+<h5 class="mt-2"><%= expenses.length %></h5>
+<small>Total Entries</small>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card gradient-card-2 shadow text-white p-3 text-center">
+<i class="bi bi-currency-rupee fs-3"></i>
+<h5 class="mt-2">₹ <%= total %></h5>
+<small>Total Expenses</small>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card gradient-card-3 shadow text-white p-3 text-center">
+<i class="bi bi-graph-up fs-3"></i>
+<h5 class="mt-2">₹ <%= Math.round(total / 12) %></h5>
+<small>Average Per Month</small>
+</div>
+</div>
+
+</div>
+
+<!-- ================= CHARTS ================= -->
+<div class="row g-4 mb-4">
+
+<div class="col-lg-8">
+<div class="card shadow p-4">
+<h5 class="mb-3"><i class="bi bi-graph-up"></i> Monthly Expense Trend</h5>
+<canvas id="lineChart" style="max-height: 400px;"></canvas>
+</div>
+</div>
+
+<div class="col-lg-4">
+<div class="card shadow p-4">
+<h5 class="mb-3"><i class="bi bi-pie-chart"></i> Category Breakdown</h5>
+<canvas id="categoryChart" style="max-height: 400px;"></canvas>
+</div>
+</div>
+
+</div>
+
+<!-- ================= MONTHLY BREAKDOWN TABLE ================= -->
+<div class="card shadow">
+<div class="card-body">
+<h5 class="mb-3"><i class="bi bi-table"></i> Month-wise Breakdown</h5>
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+<thead class="table-light">
+<tr>
+<th>Month</th>
+<th>Amount (₹)</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<% 
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const maxTotal = total || 1;
+monthlyData.forEach((amount, index) => { 
+    const percentage = ((amount / maxTotal) * 100).toFixed(1);
+%>
+<tr>
+<td><i class="bi bi-calendar"></i> <%= months[index] %></td>
+<td><strong>₹ <%= Math.round(amount) %></strong></td>
+<td>
+    <div class="progress" style="height: 20px;">
+        <div class="progress-bar bg-success" role="progressbar" 
+             style="width: <%= percentage %>%;" 
+             aria-valuenow="<%= percentage %>" 
+             aria-valuemin="0" 
+             aria-valuemax="100">
+            <%= percentage %>%
+        </div>
+    </div>
+</td>
+</tr>
+<% }) %>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+</div>
+
+</div> <!-- End of main-content -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/theme.js"></script>
+
+<script>
+
+initTheme();
+
+function isDarkMode() {
+    return document.body.classList.contains('dark-mode');
+}
+
+function chartTheme() {
+    if (isDarkMode()) {
+        return {
+            text: '#cccccc',
+            grid: 'rgba(255, 255, 255, 0.08)',
+            tooltipBg: '#252526',
+            tooltipBorder: '#3c3c3c',
+            lineFill: 'rgba(79, 193, 255, 0.15)',
+            lineStroke: '#4fc1ff',
+            pointBorder: '#1e1e1e',
+            doughnutBorder: '#252526'
+        };
+    }
+
+    return {
+        text: '#323130',
+        grid: 'rgba(50, 49, 48, 0.12)',
+        tooltipBg: '#ffffff',
+        tooltipBorder: '#d2d0ce',
+        lineFill: 'rgba(0, 120, 212, 0.2)',
+        lineStroke: '#0078d4',
+        pointBorder: '#ffffff',
+        doughnutBorder: '#ffffff'
+    };
+}
+
+/* Sidebar Toggle for Mobile */
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('show');
+}
+
+const monthlyTheme = chartTheme();
+
+/* Category Pie */
+const categoryChart = new Chart(document.getElementById('categoryChart'), {
+type: 'pie',
+data: {
+labels: <%- JSON.stringify(categoryLabels) %>,
+datasets: [{
+data: <%- JSON.stringify(categoryValues) %>,
+backgroundColor: [
+    '#0078d4',  // Blue
+    '#107c10',  // Green
+    '#ca5010',  // Orange
+    '#8764b8',  // Purple
+    '#018574',  // Teal
+    '#c239b3',  // Magenta
+    '#b4009e',  // Pink
+    '#004e8c',  // Dark Blue
+    '#498205',  // Olive
+    '#8a8886'   // Grey
+],
+borderColor: monthlyTheme.doughnutBorder,
+borderWidth: 2
+}]
+},
+options: { 
+    responsive: true,
+    maintainAspectRatio: true,
+    animation: {
+        animateRotate: true,
+        animateScale: true,
+        duration: 1400,
+        easing: 'easeOutQuart'
+    },
+    plugins: {
+        legend: {
+            position: 'bottom',
+            labels: {
+                color: monthlyTheme.text
+            }
+        },
+        tooltip: {
+            backgroundColor: monthlyTheme.tooltipBg,
+            borderColor: monthlyTheme.tooltipBorder,
+            borderWidth: 1,
+            titleColor: monthlyTheme.text,
+            bodyColor: monthlyTheme.text
+        }
+    }
+}
+});
+
+/* Monthly Line */
+const lineChart = new Chart(document.getElementById('lineChart'), {
+type: 'line',
+data: {
+labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+datasets: [{
+label: 'Monthly Expenses (₹)',
+data: <%- JSON.stringify(monthlyData) %>,
+fill: true,
+tension: 0.4,
+backgroundColor: monthlyTheme.lineFill,
+borderColor: monthlyTheme.lineStroke,
+borderWidth: 3,
+pointBackgroundColor: monthlyTheme.lineStroke,
+pointBorderColor: monthlyTheme.pointBorder,
+pointBorderWidth: 2,
+pointRadius: 5,
+pointHoverRadius: 7
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: true,
+scales: { 
+    y: { 
+        beginAtZero: true,
+        grid: {
+            color: monthlyTheme.grid
+        },
+        ticks: {
+            color: monthlyTheme.text,
+            callback: function(value) {
+                return '₹' + value.toLocaleString();
+            }
+        }
+    },
+    x: {
+        grid: {
+            color: monthlyTheme.grid
+        },
+        ticks: {
+            color: monthlyTheme.text
+        }
+    }
+},
+plugins: {
+    legend: {
+        display: true,
+        position: 'top',
+        labels: {
+            color: monthlyTheme.text
+        }
+    },
+    tooltip: {
+        backgroundColor: monthlyTheme.tooltipBg,
+        borderColor: monthlyTheme.tooltipBorder,
+        borderWidth: 1,
+        titleColor: monthlyTheme.text,
+        bodyColor: monthlyTheme.text,
+        callbacks: {
+            label: function(context) {
+                return '₹' + context.parsed.y.toLocaleString();
+            }
+        }
+    }
+}
+}
+});
+
+document.addEventListener('themeChanged', function () {
+    const nextTheme = chartTheme();
+
+    categoryChart.options.plugins.legend.labels.color = nextTheme.text;
+    categoryChart.options.plugins.tooltip.backgroundColor = nextTheme.tooltipBg;
+    categoryChart.options.plugins.tooltip.borderColor = nextTheme.tooltipBorder;
+    categoryChart.options.plugins.tooltip.titleColor = nextTheme.text;
+    categoryChart.options.plugins.tooltip.bodyColor = nextTheme.text;
+    categoryChart.data.datasets[0].borderColor = nextTheme.doughnutBorder;
+
+    lineChart.data.datasets[0].backgroundColor = nextTheme.lineFill;
+    lineChart.data.datasets[0].borderColor = nextTheme.lineStroke;
+    lineChart.data.datasets[0].pointBackgroundColor = nextTheme.lineStroke;
+    lineChart.data.datasets[0].pointBorderColor = nextTheme.pointBorder;
+    lineChart.options.scales.y.grid.color = nextTheme.grid;
+    lineChart.options.scales.y.ticks.color = nextTheme.text;
+    lineChart.options.scales.x.grid.color = nextTheme.grid;
+    lineChart.options.scales.x.ticks.color = nextTheme.text;
+    lineChart.options.plugins.legend.labels.color = nextTheme.text;
+    lineChart.options.plugins.tooltip.backgroundColor = nextTheme.tooltipBg;
+    lineChart.options.plugins.tooltip.borderColor = nextTheme.tooltipBorder;
+    lineChart.options.plugins.tooltip.titleColor = nextTheme.text;
+    lineChart.options.plugins.tooltip.bodyColor = nextTheme.text;
+
+    categoryChart.update();
+    lineChart.update();
+});
+
+</script>
+
+</body>
+</html>

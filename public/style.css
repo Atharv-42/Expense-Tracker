@@ -1,0 +1,895 @@
+/* ============================================
+   PROFESSIONAL UI - CLEAN & MODERN DESIGN
+   Cool Blues & Greys
+============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f3f2f1;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: #323130;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h2, h3, h4, h5 {
+    color: #323130;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.container {
+    max-width: 1200px;
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 1.6px 3.6px 0 rgba(0, 0, 0, 0.132), 0 0.3px 0.9px 0 rgba(0, 0, 0, 0.108);
+}
+
+/* ============================================
+   BUTTONS - PROFESSIONAL STYLING
+============================================ */
+
+.btn {
+    font-weight: 500;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    border-width: 1px;
+}
+
+.btn-primary {
+    background-color: #0078d4;
+    border-color: #0078d4;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: #106ebe;
+    border-color: #106ebe;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 120, 212, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 120, 212, 0.2);
+}
+
+.btn-success {
+    background-color: #107c10;
+    border: 1px solid #107c10;
+    color: #ffffff;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-success:hover {
+    background-color: #0e6b0e;
+    border-color: #0e6b0e;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(16, 124, 16, 0.3);
+}
+
+.btn-danger {
+    background-color: #d13438;
+    border: 1px solid #d13438;
+    color: #ffffff;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-danger:hover {
+    background-color: #a72b2f;
+    border-color: #a72b2f;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(209, 52, 56, 0.3);
+}
+
+.btn-secondary {
+    background-color: #f3f2f1;
+    border: 1px solid #8a8886;
+    color: #323130;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #e1dfdd;
+    border-color: #605e5c;
+}
+
+.btn-warning {
+    background-color: #0078d4;
+    border: 1px solid #0078d4;
+    color: #ffffff;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-warning:hover {
+    background-color: #106ebe;
+    border-color: #106ebe;
+}
+
+.btn-info {
+    background-color: #0086d6;
+    border: 1px solid #0086d6;
+    color: #ffffff;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-info:hover {
+    background-color: #006fc2;
+    border-color: #006fc2;
+}
+
+.btn-light {
+    background-color: #ffffff;
+    border: 1px solid #d2d0ce;
+    color: #323130;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-light:hover {
+    background-color: #f3f2f1;
+    border-color: #8a8886;
+}
+
+/* ============================================
+   CARDS - CLEAN DESIGN
+============================================ */
+
+.card {
+    border-radius: 8px;
+    border: 1px solid #e1dfdd;
+    box-shadow: 0 1.6px 3.6px 0 rgba(0, 0, 0, 0.132), 0 0.3px 0.9px 0 rgba(0, 0, 0, 0.108);
+    transition: all 0.3s ease;
+    background: #ffffff;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6.4px 14.4px 0 rgba(0, 0, 0, 0.132), 0 1.2px 3.6px 0 rgba(0, 0, 0, 0.108);
+}
+
+/* Gradient Cards - Cool Professional Colors */
+.gradient-card { 
+    background: linear-gradient(135deg, #0078d4 0%, #106ebe 100%);
+    border: none;
+    color: #ffffff;
+}
+
+.gradient-card-2 { 
+    background: linear-gradient(135deg, #008272 0%, #107c10 100%);
+    border: none;
+    color: #ffffff;
+}
+
+.gradient-card-3 { 
+    background: linear-gradient(135deg, #5c2d91 0%, #8764b8 100%);
+    border: none;
+    color: #ffffff;
+}
+
+.gradient-card-4 { 
+    background: linear-gradient(135deg, #00487c 0%, #0078d4 100%);
+    border: none;
+    color: #ffffff;
+}
+
+/* ============================================
+   NAVBAR - PROFESSIONAL HEADER
+============================================ */
+
+.navbar {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e1dfdd;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    padding: 12px 24px;
+}
+
+.navbar-brand {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #323130;
+}
+
+.navbar-brand i {
+    margin-right: 8px;
+}
+
+.navbar-light .navbar-brand {
+    color: #323130;
+}
+
+.navbar-light .navbar-brand:hover {
+    color: #0078d4;
+}
+
+.border-bottom {
+    border-bottom: 1px solid #e1dfdd !important;
+}
+
+.bg-white {
+    background-color: #ffffff !important;
+}
+
+.text-primary {
+    color: #0078d4 !important;
+}
+
+/* Button refinements */
+.btn-outline-danger {
+    color: #d13438;
+    border-color: #d13438;
+}
+
+.btn-outline-danger:hover {
+    background-color: #d13438;
+    border-color: #d13438;
+    color: #ffffff;
+}
+
+.btn-outline-secondary {
+    color: #605e5c;
+    border-color: #8a8886;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #605e5c;
+    border-color: #605e5c;
+    color: #ffffff;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #0078d4 0%, #005a9e 100%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   TABLES
+============================================ */
+
+.table {
+    color: #323130;
+}
+
+.table th {
+    background-color: #f3f2f1;
+    color: #323130;
+    text-align: center;
+    font-weight: 600;
+    border-color: #e1dfdd;
+}
+
+.table td {
+    text-align: center;
+    border-color: #e1dfdd;
+    color: #323130;
+}
+
+.table tbody tr:hover {
+    background-color: #faf9f8;
+}
+
+.table-light {
+    background-color: #f3f2f1;
+}
+
+/* ============================================
+   FORMS
+============================================ */
+
+form input,
+form select,
+.form-control,
+.form-select {
+    border-radius: 4px;
+    border: 2px solid #e1dfdd;
+    background-color: #ffffff;
+    color: #323130;
+    padding: 8px 12px;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+}
+
+form input:hover,
+form select:hover,
+.form-control:hover,
+.form-select:hover {
+    border-color: #c8c6c4;
+}
+
+form input:focus,
+form select:focus,
+.form-control:focus,
+.form-select:focus {
+    border-color: #0078d4;
+    box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.15);
+    outline: none;
+}
+
+.form-label {
+    color: #323130;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+/* Filter inputs styling */
+.filter-input {
+    border: 2px solid #e1dfdd;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.filter-input:hover {
+    border-color: #c8c6c4;
+}
+
+.filter-input:focus {
+    border-color: #0078d4;
+    box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.15);
+}
+
+/* Dashboard filter section */
+.dashboard-filters-container {
+    background: #ffffff;
+    border: 1px solid #e1dfdd;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.dashboard-filter-form .filter-input {
+    min-width: 170px;
+    max-width: 180px;
+    border-width: 1px;
+    height: 40px;
+    border-radius: 8px;
+}
+
+.filter-btn,
+.reset-btn {
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.reset-btn {
+    border-color: #c8c6c4;
+    color: #323130;
+}
+
+.reset-btn:hover {
+    background: #f3f2f1;
+    border-color: #8a8886;
+    color: #323130;
+    text-decoration: none;
+}
+
+/* Enhanced button styles */
+.btn-lg {
+    padding: 12px 24px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+/* ============================================
+   BADGES
+============================================ */
+
+.badge {
+    font-weight: 500;
+    padding: 4px 8px;
+}
+
+.badge.bg-secondary {
+    background-color: #8a8886 !important;
+}
+
+
+
+/* ============================================
+   SIDEBAR STYLES - PROFESSIONAL DESIGN
+============================================ */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 250px;
+    background: #f3f2f1;
+    border-right: 1px solid #e1dfdd;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    padding: 24px 20px;
+    text-align: center;
+    border-bottom: 1px solid #e1dfdd;
+}
+
+.sidebar-header h4 {
+    color: #323130;
+    margin: 12px 0 0 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.sidebar-header i {
+    font-size: 2rem;
+    color: #0078d4;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 12px 0;
+    margin: 0;
+}
+
+.sidebar-menu li {
+    margin: 0;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #605e5c;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+    font-weight: 500;
+}
+
+.sidebar-menu a:hover {
+    background: rgba(0, 120, 212, 0.1);
+    border-left-color: #0078d4;
+    color: #323130;
+}
+
+.sidebar-menu a.active {
+    background: rgba(0, 120, 212, 0.15);
+    border-left-color: #0078d4;
+    color: #0078d4;
+    font-weight: 600;
+}
+
+.sidebar-menu a i {
+    margin-right: 12px;
+    font-size: 1.1rem;
+    width: 24px;
+    text-align: center;
+}
+
+/* Main content area with sidebar */
+.main-content {
+    margin-left: 250px;
+    min-height: 100vh;
+    transition: all 0.3s ease;
+}
+
+/* Sidebar toggle for mobile */
+.sidebar-toggle {
+    display: none;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1001;
+    background: #0078d4;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-toggle:hover {
+    background: #106ebe;
+}
+
+
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        left: -250px;
+    }
+    
+    .sidebar.show {
+        left: 0;
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+    
+    .sidebar-toggle {
+        display: block;
+    }
+
+    .dashboard-filter-form {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .dashboard-filter-form .filter-input,
+    .filter-btn,
+    .reset-btn {
+        width: 100%;
+        max-width: 100% !important;
+    }
+}
+
+/* Adjust navbar for sidebar */
+.main-content .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* ============================================
+   UTILITY CLASSES
+============================================ */
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f3f2f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c8c6c4;
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a19f9d;
+}
+
+/* Smooth transitions */
+* {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+button, a, input, select {
+    transition: all 0.2s ease;
+}
+
+/* Progress bars */
+.progress {
+    background-color: #e1dfdd;
+    border-radius: 4px;
+}
+
+.progress-bar {
+    background-color: #0078d4;
+}
+
+/* ============================================
+   AUTH PAGES STYLING (Login/Register)
+============================================ */
+
+.container.mt-5 {
+    max-width: 480px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 3.2px 7.2px 0 rgba(0, 0, 0, 0.132), 0 0.6px 1.8px 0 rgba(0, 0, 0, 0.108);
+}
+
+/* ============================================
+   FORM PAGES STYLING (Add/Edit)
+============================================ */
+
+.bg-light {
+    background-color: #f3f2f1 !important;
+}
+
+/* Links */
+a {
+    color: #0078d4;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #106ebe;
+    text-decoration: underline;
+}
+
+/* Text classes */
+.text-center {
+    text-align: center;
+}
+
+
+
+/* Container adjustments */
+.container-lg {
+    max-width: 1200px;
+}
+
+/* Alert/Info boxes */
+.alert {
+    border-radius: 4px;
+    border: 1px solid transparent;
+}
+
+/* Icons in buttons */
+.btn i {
+    margin-right: 6px;
+}
+
+
+
+/* Professional spacing */
+.mt-4 {
+    margin-top: 24px;
+}
+
+.mb-3 {
+    margin-bottom: 16px;
+}
+
+.mb-4 {
+    margin-bottom: 24px;
+}
+
+.p-3 {
+    padding: 16px;
+}
+
+.p-4 {
+    padding: 24px;
+}
+
+/* Ensure inputs are accessible */
+input::placeholder,
+select::placeholder,
+textarea::placeholder {
+    color: #a19f9d;
+}
+
+/* ============================================
+   DARK MODE
+============================================ */
+
+:root {
+    --vscode-bg: #1e1e1e;
+    --vscode-surface: #252526;
+    --vscode-surface-alt: #2d2d30;
+    --vscode-border: #3c3c3c;
+    --vscode-text: #cccccc;
+    --vscode-text-muted: #9d9d9d;
+    --vscode-accent: #007acc;
+    --vscode-hover: #2a2d2e;
+}
+
+.theme-toggle-btn {
+    min-width: 130px;
+}
+
+.theme-fab {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 1100;
+}
+
+body.dark-mode {
+    background-color: var(--vscode-bg);
+    color: var(--vscode-text);
+}
+
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode .navbar-brand,
+body.dark-mode .form-label,
+body.dark-mode .table,
+body.dark-mode .table td,
+body.dark-mode .table th,
+body.dark-mode .reset-btn,
+body.dark-mode .btn-outline-secondary,
+body.dark-mode .text-center {
+    color: var(--vscode-text);
+}
+
+body.dark-mode .card,
+body.dark-mode .container,
+body.dark-mode .container.mt-5,
+body.dark-mode .dashboard-filters-container,
+body.dark-mode .navbar,
+body.dark-mode .sidebar {
+    background: var(--vscode-surface) !important;
+    border-color: var(--vscode-border);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .sidebar-header {
+    border-bottom-color: var(--vscode-border);
+}
+
+body.dark-mode .sidebar-header h4,
+body.dark-mode .sidebar-menu a {
+    color: var(--vscode-text);
+}
+
+body.dark-mode .sidebar-menu a:hover {
+    background: var(--vscode-hover);
+    color: #ffffff;
+}
+
+body.dark-mode .sidebar-menu a.active {
+    background: rgba(0, 122, 204, 0.18);
+    border-left-color: var(--vscode-accent);
+    color: #ffffff;
+}
+
+body.dark-mode .table {
+    --bs-table-bg: var(--vscode-surface);
+    --bs-table-color: var(--vscode-text);
+    --bs-table-border-color: var(--vscode-border);
+    --bs-table-striped-bg: #2a2a2c;
+    --bs-table-striped-color: var(--vscode-text);
+    --bs-table-hover-bg: var(--vscode-hover);
+    --bs-table-hover-color: #ffffff;
+    color: var(--vscode-text);
+    background-color: var(--vscode-surface);
+}
+
+body.dark-mode .table > :not(caption) > * > * {
+    background-color: var(--vscode-surface) !important;
+    color: var(--vscode-text) !important;
+    border-bottom-color: var(--vscode-border) !important;
+}
+
+body.dark-mode .table-light,
+body.dark-mode .table thead th,
+body.dark-mode .table th {
+    background-color: var(--vscode-surface-alt) !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .table tbody tr:hover td {
+    background-color: var(--vscode-hover) !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .table-responsive {
+    background-color: var(--vscode-surface);
+    border-radius: 8px;
+}
+
+body.dark-mode .table td,
+body.dark-mode .table th,
+body.dark-mode .border-bottom,
+body.dark-mode .card,
+body.dark-mode .sidebar,
+body.dark-mode .dashboard-filters-container {
+    border-color: var(--vscode-border) !important;
+}
+
+body.dark-mode .form-control,
+body.dark-mode .form-select,
+body.dark-mode .filter-input,
+body.dark-mode form input,
+body.dark-mode form select {
+    background-color: var(--vscode-bg);
+    border-color: var(--vscode-border);
+    color: var(--vscode-text);
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode select::placeholder,
+body.dark-mode textarea::placeholder {
+    color: var(--vscode-text-muted);
+}
+
+body.dark-mode .btn-light,
+body.dark-mode .btn-secondary,
+body.dark-mode .btn-outline-secondary {
+    background-color: var(--vscode-surface-alt);
+    border-color: var(--vscode-border);
+    color: var(--vscode-text);
+}
+
+body.dark-mode .btn-primary,
+body.dark-mode .btn-warning,
+body.dark-mode .btn-info {
+    background-color: var(--vscode-accent);
+    border-color: var(--vscode-accent);
+}
+
+body.dark-mode .btn-outline-danger {
+    color: #f48771;
+    border-color: #f48771;
+}
+
+body.dark-mode .btn-outline-danger:hover {
+    background-color: #f48771;
+    color: #ffffff;
+}
+
+body.dark-mode .progress {
+    background-color: var(--vscode-surface-alt);
+}
+
+body.dark-mode .gradient-card,
+body.dark-mode .gradient-card-2,
+body.dark-mode .gradient-card-3,
+body.dark-mode .gradient-card-4 {
+    background: linear-gradient(135deg, #0e639c 0%, #1177bb 100%);
+    border: 1px solid #2a2d2e;
+}
+
+body.dark-mode .badge.bg-secondary {
+    background-color: #3c3c3c !important;
+    color: var(--vscode-text);
+}
+
+body.dark-mode .bg-light {
+    background-color: var(--vscode-bg) !important;
+}
+
+body.dark-mode .sidebar-toggle {
+    background: var(--vscode-accent);
+}
+
+body.dark-mode .text-primary,
+body.dark-mode a,
+body.dark-mode .sidebar-header i {
+    color: #4fc1ff !important;
+}
+
+body.dark-mode a:hover {
+    color: #9cdcfe !important;
+}
+
+body.dark-mode ::-webkit-scrollbar-track {
+    background: var(--vscode-bg);
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+    background: #424242;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+    background: #4f4f4f;
+}

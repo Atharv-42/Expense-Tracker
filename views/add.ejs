@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Expense | Expense Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+
+<body id="body">
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <i class="bi bi-wallet2"></i>
+        <h4>Expense Tracker</h4>
+    </div>
+    <ul class="sidebar-menu">
+        <li>
+            <a href="/dashboard">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li>
+            <a href="/add" class="active">
+                <i class="bi bi-plus-circle"></i>
+                <span>Add Expense</span>
+            </a>
+        </li>
+        <li>
+            <a href="/monthly-expenses">
+                <i class="bi bi-calendar-month"></i>
+                <span>Monthly Expenses</span>
+            </a>
+        </li>
+        <li>
+            <a href="/yearly-expenses">
+                <i class="bi bi-calendar2"></i>
+                <span>Yearly Expenses</span>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="main-content">
+
+<!-- Mobile Sidebar Toggle -->
+<button class="sidebar-toggle" onclick="toggleSidebar()">
+    <i class="bi bi-list"></i>
+</button>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white px-4 border-bottom">
+    <span class="navbar-brand fw-bold">
+        <i class="bi bi-plus-circle text-primary"></i> Add Expense
+    </span>
+
+    <div class="ms-auto d-flex align-items-center gap-3">
+        <button type="button" class="btn btn-sm btn-outline-secondary theme-toggle-btn" onclick="toggleTheme()">
+            <i id="themeIcon" class="bi bi-moon-stars"></i>
+            <span id="themeLabel">Dark Mode</span>
+        </button>
+        <a href="/logout" class="btn btn-sm btn-outline-danger">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
+</nav>
+
+<div class="container-lg mt-4">
+
+<!-- ================= ADD EXPENSE FORM ================= -->
+<div class="card shadow mb-4" id="expenseFormCard" style="display: block;">
+    <div class="card-body">
+        <h4 class="mb-4">
+            <i class="bi bi-receipt"></i> Add New Expense
+        </h4>
+
+        <form method="POST">
+
+            <div class="row">
+                <!-- Title -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Expense Title</label>
+                    <input type="text"
+                           name="title"
+                           class="form-control"
+                           placeholder="e.g., Grocery Shopping"
+                           required>
+                </div>
+
+                <!-- Amount -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Amount (₹)</label>
+                    <input type="number"
+                           name="amount"
+                           class="form-control"
+                           placeholder="0.00"
+                           step="0.01"
+                           required>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Category -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Category</label>
+                    <select name="category" class="form-select" required>
+                        <option value="">Select Category</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Rent">Rent</option>
+                        <option value="Education">Education</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <!-- Date -->
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Date</label>
+                    <input type="date"
+                           name="date"
+                           class="form-control"
+                           required>
+                </div>
+            </div>
+
+            <!-- Frequency -->
+            <div class="mb-4">
+                <label class="form-label">Frequency</label>
+                <select name="frequency" class="form-select" required>
+                    <option value="once">One Time</option>
+                    <option value="daily">Daily</option>
+                    <option value="monthly">Monthly</option>
+                    <option value="half-yearly">Every 6 Months</option>
+                    <option value="yearly">Yearly</option>
+                </select>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-end gap-2">
+                <a href="/dashboard" class="btn btn-secondary px-4">
+                    <i class="bi bi-x-circle"></i> Cancel
+                </a>
+
+                <button type="submit" class="btn btn-success px-4">
+                    <i class="bi bi-check-circle"></i> Save Expense
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- Info Message when form is hidden -->
+<div class="alert alert-info" id="formHiddenMessage" style="display: none;">
+    <i class="bi bi-info-circle"></i> Click the "New Expense" button above to add a new expense.
+</div>
+
+</div> <!-- End container -->
+
+</div> <!-- End main-content -->
+
+<script src="/theme.js"></script>
+<script>
+
+initTheme();
+
+/* Sidebar Toggle for Mobile */
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('show');
+}
+
+/* Toggle Expense Form Visibility */
+function toggleExpenseForm() {
+    const formCard = document.getElementById('expenseFormCard');
+    const hiddenMessage = document.getElementById('formHiddenMessage');
+    const toggleBtn = document.getElementById('toggleFormBtn');
+    
+    if (formCard.style.display === 'none') {
+        formCard.style.display = 'block';
+        hiddenMessage.style.display = 'none';
+        toggleBtn.innerHTML = '<i class="bi bi-dash-circle-fill"></i> Hide Form';
+    } else {
+        formCard.style.display = 'none';
+        hiddenMessage.style.display = 'block';
+        toggleBtn.innerHTML = '<i class="bi bi-plus-circle-fill"></i> New Expense';
+    }
+}
+
+</script>
+
+</body>
+</html>

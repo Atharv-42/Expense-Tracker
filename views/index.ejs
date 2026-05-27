@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Expense Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+
+<body id="body">
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <i class="bi bi-wallet2"></i>
+        <h4>Expense Tracker</h4>
+    </div>
+    <ul class="sidebar-menu">
+        <li>
+            <a href="/dashboard" class="active">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li>
+            <a href="/add">
+                <i class="bi bi-plus-circle"></i>
+                <span>Add Expense</span>
+            </a>
+        </li>
+        <li>
+            <a href="/monthly-expenses">
+                <i class="bi bi-calendar-month"></i>
+                <span>Monthly Expenses</span>
+            </a>
+        </li>
+        <li>
+            <a href="/yearly-expenses">
+                <i class="bi bi-calendar2"></i>
+                <span>Yearly Expenses</span>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="main-content">
+
+<!-- Mobile Sidebar Toggle -->
+<button class="sidebar-toggle" onclick="toggleSidebar()">
+    <i class="bi bi-list"></i>
+</button>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white px-4 border-bottom">
+    <span class="navbar-brand fw-bold">
+        <i class="bi bi-speedometer2 text-primary"></i> Dashboard
+    </span>
+
+    <div class="ms-auto d-flex align-items-center gap-3">
+        <button type="button" class="btn btn-sm btn-outline-secondary theme-toggle-btn" onclick="toggleTheme()">
+            <i id="themeIcon" class="bi bi-moon-stars"></i>
+            <span id="themeLabel">Dark Mode</span>
+        </button>
+        <a href="/logout" class="btn btn-sm btn-outline-danger">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
+</nav>
+
+<div class="container-lg mt-4">
+
+<!-- ================= SUMMARY CARDS ================= -->
+<div class="row g-4 mb-4">
+
+<div class="col-md-3 col-6">
+<div class="card gradient-card shadow text-white p-3 text-center">
+<i class="bi bi-receipt fs-3"></i>
+<h5 class="mt-2"><%= expenses.length %></h5>
+<small>Total Entries</small>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="card gradient-card-2 shadow text-white p-3 text-center">
+<i class="bi bi-currency-rupee fs-3"></i>
+<h5 class="mt-2">₹ <%= total %></h5>
+<small>Total Amount (Actual)</small>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="card gradient-card-3 shadow text-white p-3 text-center">
+<i class="bi bi-bar-chart-line fs-3"></i>
+<h5 class="mt-2">₹ <%= totalYearExpense %></h5>
+<small>Projected Yearly</small>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="card gradient-card-4 shadow text-white p-3 text-center">
+<i class="bi bi-calendar-event fs-3"></i>
+<h5 class="mt-2">
+<%= expenses.length ? expenses[0].date.toISOString().substring(0,10) : "-" %>
+</h5>
+<small>Latest Expense</small>
+</div>
+</div>
+
+</div>
+
+<!-- ================= ADD + FILTER ================= -->
+<div class="dashboard-filters-container mb-4">
+<form class="dashboard-filter-form">
+<input type="month" name="month" class="form-control filter-input" placeholder="Select Month" style="max-width: 180px;">
+<input type="date" name="date" class="form-control filter-input" placeholder="Select Date" style="max-width: 180px;">
+<button class="btn btn-primary filter-btn" type="submit">
+    <i class="bi bi-funnel"></i> Filter
+</button>
+<a href="/dashboard" class="btn btn-outline-secondary reset-btn">
+    <i class="bi bi-arrow-clockwise"></i> Reset
+</a>
+</form>
+
+</div>
+
+<!-- ================= TABLE ================= -->
+<div class="card shadow mb-4">
+<div class="card-body table-responsive">
+
+<table class="table table-hover align-middle">
+<thead class="table-light">
+<tr>
+<th>Title</th>
+<th>Amount</th>
+<th>Category</th>
+<th>Date</th>
+<th>Frequency</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+<% if (expenses.length === 0) { %>
+<tr><td colspan="6" class="text-center">No expenses</td></tr>
+<% } %>
+
+<% expenses.forEach(exp => { %>
+<tr>
+<td><%= exp.title %></td>
+<td>₹ <%= exp.amount %></td>
+<td><%= exp.category %></td>
+<td><%= exp.date.toISOString().substring(0,10) %></td>
+<td>
+<span class="badge bg-secondary text-uppercase">
+<%= exp.frequency || "once" %>
+</span>
+</td>
+<td>
+<a href="/edit/<%= exp._id %>" class="btn btn-warning btn-sm">
+<i class="bi bi-pencil"></i>
+</a>
+<a href="/delete/<%= exp._id %>" class="btn btn-danger btn-sm">
+<i class="bi bi-trash"></i>
+</a>
+</td>
+</tr>
+<% }) %>
+</tbody>
+</table>
+
+</div>
+</div>
+
+</div> <!-- End of main-content -->
+
+<script src="/theme.js"></script>
+<script>
+
+initTheme();
+
+/* Sidebar Toggle for Mobile */
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('show');
+}
+
+</script>
+
+</body>
+</html>
